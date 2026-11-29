@@ -1,0 +1,18 @@
+
+services:
+  postgres_dw:
+    image: postgres:16-alpine
+    container_name: dw_operaciones_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dw_operaciones
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata_dw:/var/lib/postgresql/data
+      - ./sql/01_create_schemas.sql:/docker-entrypoint-initdb.d/01_create_schemas.sql
+
+volumes:
+  pgdata_dw:
